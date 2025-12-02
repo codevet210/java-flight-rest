@@ -1,0 +1,13 @@
+version: '3.9'
+
+services:
+  flight-api:
+    build: .
+    container_name: flight-api
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./h2data:/data        # <--- ADD THIS HERE
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+
